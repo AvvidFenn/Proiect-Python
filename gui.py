@@ -52,7 +52,7 @@ class PlottareSistemAPP(ctk.CTk):
         rama_jos = ctk.CTkFrame(self)
         rama_jos.pack(fill="x", padx=15, pady=(5,15))
 
-        self.buton_pauza = ctk.CTkButton(rama_jos, text="Pause", width=30)
+        self.buton_pauza = ctk.CTkButton(rama_jos, text="Pause", command=self._toggle_pause, width=110)
         self.buton_pauza.pack(side="left", padx=15, pady=10)
 
         self.buton_csv = ctk.CTkButton(rama_jos,text="Export CSV",command=lambda: exporta_date(self.full_history, "csv"),width=110,fg_color="#36b8c2",hover_color="#1d5e63",)
@@ -73,7 +73,7 @@ class PlottareSistemAPP(ctk.CTk):
         if self.is_paused:
             return
 
-        date = citeste_resurse()
+        date = citeste_parametrii()
         self.timestamps.append(date["timestamp"])
         self.cpu_data.append(date["cpu"])
         self.ram_data.append(date["ram"])
@@ -84,6 +84,6 @@ class PlottareSistemAPP(ctk.CTk):
         self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
         self.disk_bar.set(date["disk_percent"] / 100.0)
         
-def _toggle_pause(self):
+    def _toggle_pause(self):
         self.is_paused = not self.is_paused
         self.buton_pauza.configure(text="Resume" if self.is_paused else "Pause")
