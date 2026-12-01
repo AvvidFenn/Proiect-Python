@@ -80,3 +80,6 @@ def _update_plot(self, frame):
         self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
         self.disk_bar.set(date["disk_percent"] / 100.0)
         
+def _toggle_pause(self):
+        self.is_paused = not self.is_paused
+        self.buton_pauza.configure(text="Resume" if self.is_paused else "Pause")
