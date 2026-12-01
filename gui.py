@@ -64,3 +64,19 @@ class PlottareSistemAPP(ctk.CTk):
 
         self.canvas = FigureCanvasTkAgg(self.fig, master=self.rama_plot)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
+
+def _update_plot(self, frame):
+        if self.is_paused:
+            return
+
+        date = citeste_resurse()
+        self.timestamps.append(date["timestamp"])
+        self.cpu_data.append(date["cpu"])
+        self.ram_data.append(date["ram"])
+        self.full_history.append(date)
+
+        self.cpu_Label.configure(text=f"CPU = {date['cpu']:.1f}%")
+        self.ram_Label.configure(text=f"RAM = {date['ram']:.1f}%")
+        self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
+        self.disk_bar.set(date["disk_percent"] / 100.0)
+        
