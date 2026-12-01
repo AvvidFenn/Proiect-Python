@@ -32,6 +32,16 @@ class PlottareSistemAPP(ctk.CTk):
         self.ram_Label = ctk.CTkLabel(rama_sus, text="RAM = 0%", font=ctk.CTkFont(size=18, weight="bold"))
         self.ram_Label.pack(side="left", padx=20, pady=10)
 
+        self.disk_Label = ctk.CTkLabel(rama_sus, text="Disk = 0% (0 GB liberi)", font=ctk.CTkFont(size=16, weight="bold"))
+        self.disk_Label.pack(side="left", padx=20, pady=10)
+
+        self.disk_bar = ctk.CTkProgressBar(rama_sus, width=140, height=14)
+        self.disk_bar.set(0)
+        self.disk_bar.pack(side="left", padx=(0, 20), pady=10)
+
+        self.status_Label = ctk.CTkLabel(rama_sus,text="Status: Normal",text_color="#2ecc71",font=ctk.CTkFont(size=14, weight="bold"),)
+        self.status_Label.pack(side="right", padx=15, pady=10)
+        
         self.rama_plot = ctk.CTkFrame(self)
         self.rama_plot.pack(fill="both", expand=True, padx=15, pady=10)
 
@@ -41,8 +51,12 @@ class PlottareSistemAPP(ctk.CTk):
         self.buton_pauza = ctk.CTkButton(rama_jos, text="Pause", width=30)
         self.buton_pauza.pack(side="left", padx=15, pady=10)
 
-        self.buton_export = ctk.CTkButton(rama_jos, text="Export", width=30)
-        self.buton_export.pack(side="left", padx=20, pady=10)
+        self.buton_csv = ctk.CTkButton(rama_jos,text="Export CSV",command=lambda: exporta_date(self.full_history, "csv"),width=110,fg_color="#36b8c2",hover_color="#1d5e63",)
+        self.buton_csv.pack(side="left", padx=5, pady=10)
+
+        self.buton_xlsx = ctk.CTkButton(rama_jos,text="Export Excel",command=lambda: exporta_date(self.full_history, "xlsx"),width=110,fg_color="#a761e8",hover_color="#673c8f",)
+        self.buton_xlsx.pack(side="left", padx=5, pady=10)
+
     def _plottare(self):
         plt.style.use("dark_background")
         self.fig, (self.ax_cpu, self.ax_ram) = plt.subplots(2, 1, figsize=(8, 5), dpi=100)
