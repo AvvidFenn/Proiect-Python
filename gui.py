@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.animation import FuncAnimation
 
+from monitor import citeste_parametrii
+
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -23,6 +25,8 @@ class PlottareSistemAPP(ctk.CTk):
         self._ui()
         self._plottare()
 
+        self.ani = FuncAnimation(self.fig, self._update_plot, interval=1000, cache_frame_data=False)
+        
     def _ui(self):
         rama_sus = ctk.CTkFrame(self)
         rama_sus.pack(fill="x", padx=15, pady=(15,5))
@@ -65,7 +69,7 @@ class PlottareSistemAPP(ctk.CTk):
         self.canvas = FigureCanvasTkAgg(self.fig, master=self.rama_plot)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
-def _update_plot(self, frame):
+    def _update_plot(self, frame):
         if self.is_paused:
             return
 
