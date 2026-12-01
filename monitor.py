@@ -7,4 +7,6 @@ def citeste_parametrii():
         "cpu": psutil.cpu_percent(interval=None),
         "ram": psutil.virtual_memory().percent,
         "disk_percent": disc.percent,
+        "disk_free_gb": round(disc.free / (1024 ** 3), 1),
+        "disk_total_gb": round(disc.total / (1024 ** 3), 1),
     }
