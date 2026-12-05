@@ -24,7 +24,6 @@ class PlottareSistemAPP(ctk.CTk):
         
         self._ui()
         self._plottare()
-
         self._actualizare_date()
         
     def _ui(self):
@@ -88,8 +87,21 @@ class PlottareSistemAPP(ctk.CTk):
             else:
                 culoare_cpu = "#3498db"
                 self.status_Label.configure(text="Status: Normal", text_color="#2ecc71")
+
+            self.ax_cpu.clear()
+            self.ax_cpu.set_facecolor("#1e1e1e")
+            self.ax_cpu.plot(list(self.timestamps), list(self.cpu_data), color=culoare_cpu, linewidth=2)
+            self.ax_cpu.set_ylim(0, 100)
+            self.ax_cpu.set_title("Utilizare CPU (%)", fontsize=11)
+
+            self.ax_ram.clear()
+            self.ax_ram.set_facecolor("#1e1e1e")
+            self.ax_ram.plot(list(self.timestamps), list(self.ram_data), color="#9b59b6", linewidth=2)
+            self.ax_ram.set_ylim(0, 100)
+            self.ax_ram.set_title("Utilizare Memorie RAM (%)", fontsize=11)
                 
         self.after(1000, self._actualizare_date)
+        
     def _toggle_pause(self):
         self.is_paused = not self.is_paused
         self.buton_pauza.configure(text="Resume" if self.is_paused else "Pause")
