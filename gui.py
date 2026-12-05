@@ -14,7 +14,8 @@ class PlottareSistemAPP(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Monitor Sistem Live")
-        self.geometry("950x620")
+        self.geometry("1020x640")
+        self.minsize(920, 540)
 
         self.max_points = 60
         self.timestamps = deque(maxlen=self.max_points)
