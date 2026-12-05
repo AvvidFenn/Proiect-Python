@@ -16,3 +16,7 @@ def exporta_date(istoric, fprmta_fisier="csv"):
     else:
         tipuri_fisiere = [("Fișiere Excel", "*.xlsx")]
         extensie = ".xlsx"
+
+    salvare = filedialog.asksaveasfilename (defaultextension=extensie, filetypes=tipuri_fisiere, initialfile=nume_implicit, title="Salvează monitorizarea sistemului",)
+
+    
