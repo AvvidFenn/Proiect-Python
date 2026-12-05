@@ -83,6 +83,13 @@ class PlottareSistemAPP(ctk.CTk):
         self.ram_Label.configure(text=f"RAM = {date['ram']:.1f}%")
         self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
         self.disk_bar.set(date["disk_percent"] / 100.0)
+
+        if date["cpu"] >= 80.0:
+            culoare_cpu = "#e32749"
+            self.status_Label.configure(text="ALERTĂ: CPU ridicat!", text_color="#e74c3c")
+        else:
+            culoare_cpu = "#3498db"
+            self.status_Label.configure(text="Status: Normal", text_color="#2ecc71")
         
     def _toggle_pause(self):
         self.is_paused = not self.is_paused
