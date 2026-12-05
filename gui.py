@@ -25,7 +25,7 @@ class PlottareSistemAPP(ctk.CTk):
         self._ui()
         self._plottare()
 
-        self._actualizeaza_date()
+        self._actualizare_date()
         
     def _ui(self):
         rama_sus = ctk.CTkFrame(self)
@@ -69,7 +69,7 @@ class PlottareSistemAPP(ctk.CTk):
         self.canvas = FigureCanvasTkAgg(self.fig, master=self.rama_plot)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    def _update_plot(self, frame):
+    def _actualizare_date(self):
         if not self.is_paused:
             date = citeste_parametrii()
             self.timestamps.append(date["timestamp"])
@@ -88,7 +88,8 @@ class PlottareSistemAPP(ctk.CTk):
             else:
                 culoare_cpu = "#3498db"
                 self.status_Label.configure(text="Status: Normal", text_color="#2ecc71")
-        
+                
+        self.after(1000, self._actualizare_date)
     def _toggle_pause(self):
         self.is_paused = not self.is_paused
         self.buton_pauza.configure(text="Resume" if self.is_paused else "Pause")
