@@ -2,7 +2,6 @@ import customtkinter as ctk
 from collections import deque
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from matplotlib.animation import FuncAnimation
 from matplotlib.ticker import MaxNLocator
 
 from monitor import citeste_parametrii
