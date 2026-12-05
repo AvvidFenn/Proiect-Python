@@ -3,6 +3,7 @@ from collections import deque
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.animation import FuncAnimation
+from matplotlib.ticker import MaxNLocator
 
 from monitor import citeste_parametrii
 
@@ -93,13 +94,19 @@ class PlottareSistemAPP(ctk.CTk):
             self.ax_cpu.plot(list(self.timestamps), list(self.cpu_data), color=culoare_cpu, linewidth=2)
             self.ax_cpu.set_ylim(0, 100)
             self.ax_cpu.set_title("Utilizare CPU (%)", fontsize=11)
-
+            self.ax_cpu.xaxis.set_major_locator(MaxNLocator(nbins=8))
+            self.ax_cpu.tick_params(axis="x", labelsize=8)
+            
             self.ax_ram.clear()
             self.ax_ram.set_facecolor("#1e1e1e")
             self.ax_ram.plot(list(self.timestamps), list(self.ram_data), color="#9b59b6", linewidth=2)
             self.ax_ram.set_ylim(0, 100)
             self.ax_ram.set_title("Utilizare Memorie RAM (%)", fontsize=11)
-                
+            self.ax_ram.xaxis.set_major_locator(MaxNLocator(nbins=8))
+            self.ax_ram.tick_params(axis="x", labelsize=8)
+
+            self.canvas.draw_idle()
+            
         self.after(1000, self._actualizare_date)
         
     def _toggle_pause(self):
