@@ -104,6 +104,7 @@ class PlottareSistemAPP(ctk.CTk):
             self.ax_ram.xaxis.set_major_locator(MaxNLocator(nbins=8))
             self.ax_ram.tick_params(axis="x", labelsize=8)
 
+            self.fig.tight_layout(pad=2.0)
             self.canvas.draw_idle()
             
         self.after(1000, self._actualizare_date)
