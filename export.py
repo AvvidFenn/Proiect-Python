@@ -13,7 +13,7 @@ def exporta_date(istoric, fprmta_fisier="csv"):
     if format_fisier == "csv":
         tipuri_fisiere = [("Fișiere CSV", "*.csv")]
         extensie = ".csv"
-    else:
+    elif format_fisier == "xlsx":
         tipuri_fisiere = [("Fișiere Excel", "*.xlsx")]
         extensie = ".xlsx"
 
