@@ -5,6 +5,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.ticker import MaxNLocator
 
 from monitor import citeste_parametrii
+from export import exporta_date
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
