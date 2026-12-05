@@ -25,7 +25,7 @@ class PlottareSistemAPP(ctk.CTk):
         self._ui()
         self._plottare()
 
-        self.ani = FuncAnimation(self.fig, self._update_plot, interval=1000, cache_frame_data=False)
+        self._actualizeaza_date()
         
     def _ui(self):
         rama_sus = ctk.CTkFrame(self)
@@ -70,26 +70,24 @@ class PlottareSistemAPP(ctk.CTk):
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
     def _update_plot(self, frame):
-        if self.is_paused:
-            return
+        if not self.is_paused:
+            date = citeste_parametrii()
+            self.timestamps.append(date["timestamp"])
+            self.cpu_data.append(date["cpu"])
+            self.ram_data.append(date["ram"])
+            self.full_history.append(date)
 
-        date = citeste_parametrii()
-        self.timestamps.append(date["timestamp"])
-        self.cpu_data.append(date["cpu"])
-        self.ram_data.append(date["ram"])
-        self.full_history.append(date)
+            self.cpu_Label.configure(text=f"CPU = {date['cpu']:.1f}%")
+            self.ram_Label.configure(text=f"RAM = {date['ram']:.1f}%")
+            self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
+            self.disk_bar.set(date["disk_percent"] / 100.0)
 
-        self.cpu_Label.configure(text=f"CPU = {date['cpu']:.1f}%")
-        self.ram_Label.configure(text=f"RAM = {date['ram']:.1f}%")
-        self.disk_Label.configure(text=f"Disk = {date['disk_percent']:.1f}% ({date['disk_free_gb']} GB liberi)")
-        self.disk_bar.set(date["disk_percent"] / 100.0)
-
-        if date["cpu"] >= 80.0:
-            culoare_cpu = "#e32749"
-            self.status_Label.configure(text="ALERTĂ: CPU ridicat!", text_color="#e74c3c")
-        else:
-            culoare_cpu = "#3498db"
-            self.status_Label.configure(text="Status: Normal", text_color="#2ecc71")
+            if date["cpu"] >= 80.0:
+                culoare_cpu = "#e32749"
+                self.status_Label.configure(text="ALERTĂ: CPU ridicat!", text_color="#e74c3c")
+            else:
+                culoare_cpu = "#3498db"
+                self.status_Label.configure(text="Status: Normal", text_color="#2ecc71")
         
     def _toggle_pause(self):
         self.is_paused = not self.is_paused
