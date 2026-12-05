@@ -19,4 +19,18 @@ def exporta_date(istoric, fprmta_fisier="csv"):
 
     salvare = filedialog.asksaveasfilename (defaultextension=extensie, filetypes=tipuri_fisiere, initialfile=nume_implicit, title="Salvează monitorizarea sistemului",)
 
-    
+    if not salvare:
+        return
+
+    try:
+        df = pd.DataFrame(istoric)
+
+        if format_fisier == "csv":
+            df.to_csv(cale_salvare, index=False, encoding="utf-8-sig")
+        elif format_fisier == "xlsx":
+            df.to_excel(cale_salvare, index=False, engine="openpyxl")
+
+        messagebox.showinfo("Export reușit", f"Datele au fost salvate cu succes în:\n{cale_salvare}")
+
+    except Exception as e:
+        messagebox.showerror("Eroare la export", f"Nu s-a putut salva fișierul:\n{e}")
