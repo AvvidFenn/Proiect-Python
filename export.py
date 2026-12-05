@@ -2,7 +2,7 @@ import pandas as pd
 from datetime import datetime
 from tkinter import filedialog, messagebox
 
-def exporta_date(istoric, fprmta_fisier="csv"):
+def exporta_date(istoric, format_fisier="csv"):
     if not istoric:
         messagebox.showwarning("Nu exista date colectate pentru export")
         return
@@ -17,20 +17,20 @@ def exporta_date(istoric, fprmta_fisier="csv"):
         tipuri_fisiere = [("Fișiere Excel", "*.xlsx")]
         extensie = ".xlsx"
 
-    salvare = filedialog.asksaveasfilename (defaultextension=extensie, filetypes=tipuri_fisiere, initialfile=nume_implicit, title="Salvează monitorizarea sistemului",)
+    path_salvare = filedialog.asksaveasfilename (defaultextension=extensie, filetypes=tipuri_fisiere, initialfile=nume_implicit, title="Salvează monitorizarea sistemului",)
 
-    if not salvare:
+    if not path_salvare:
         return
 
     try:
         df = pd.DataFrame(istoric)
 
         if format_fisier == "csv":
-            df.to_csv(cale_salvare, index=False, encoding="utf-8-sig")
+            df.to_csv(path_salvare, index=False, encoding="utf-8-sig")
         elif format_fisier == "xlsx":
-            df.to_excel(cale_salvare, index=False, engine="openpyxl")
+            df.to_excel(path_salvare, index=False, engine="openpyxl")
 
-        messagebox.showinfo("Export reușit", f"Datele au fost salvate cu succes în:\n{cale_salvare}")
+        messagebox.showinfo("Export reușit", f"Datele au fost salvate cu succes în:\n{path_salvare}")
 
     except Exception as e:
         messagebox.showerror("Eroare la export", f"Nu s-a putut salva fișierul:\n{e}")
