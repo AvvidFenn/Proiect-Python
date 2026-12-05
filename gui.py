@@ -29,13 +29,13 @@ class PlottareSistemAPP(ctk.CTk):
     def _ui(self):
         rama_sus = ctk.CTkFrame(self)
         rama_sus.pack(fill="x", padx=15, pady=(15,5))
-        self.cpu_Label = ctk.CTkLabel(rama_sus, text="CPU = 0%", font=ctk.CTkFont(size=18, weight="bold"))
+        self.cpu_Label = ctk.CTkLabel(rama_sus, text="CPU = 0%", width=125, anchor="w", font=ctk.CTkFont(size=18, weight="bold"))
         self.cpu_Label.pack(side="left", padx=20, pady=10)
 
-        self.ram_Label = ctk.CTkLabel(rama_sus, text="RAM = 0%", font=ctk.CTkFont(size=18, weight="bold"))
+        self.ram_Label = ctk.CTkLabel(rama_sus, text="RAM = 0%", width=125, anchor="w", font=ctk.CTkFont(size=18, weight="bold"))
         self.ram_Label.pack(side="left", padx=20, pady=10)
 
-        self.disk_Label = ctk.CTkLabel(rama_sus, text="Disk = 0% (0 GB liberi)", font=ctk.CTkFont(size=16, weight="bold"))
+        self.disk_Label = ctk.CTkLabel(rama_sus, text="Disk = 0% (0 GB liberi)", width=125, anchor="w", font=ctk.CTkFont(size=16, weight="bold"))
         self.disk_Label.pack(side="left", padx=20, pady=10)
 
         self.disk_bar = ctk.CTkProgressBar(rama_sus, width=140, height=14)
@@ -47,6 +47,7 @@ class PlottareSistemAPP(ctk.CTk):
         
         self.rama_plot = ctk.CTkFrame(self)
         self.rama_plot.pack(fill="both", expand=True, padx=15, pady=10)
+        self.rama_plot.pack_propagate(False)
 
         rama_jos = ctk.CTkFrame(self)
         rama_jos.pack(fill="x", padx=15, pady=(5,15))
@@ -64,7 +65,8 @@ class PlottareSistemAPP(ctk.CTk):
         plt.style.use("dark_background")
         self.fig, (self.ax_cpu, self.ax_ram) = plt.subplots(2, 1, figsize=(8, 5), dpi=100)
         self.fig.patch.set_facecolor("#2b2b2b")
-
+        self.fig.subplots_adjust(left=0.07, right=0.97, top=0.92, bottom=0.10, hspace=0.35)
+        
         self.canvas = FigureCanvasTkAgg(self.fig, master=self.rama_plot)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
@@ -104,7 +106,6 @@ class PlottareSistemAPP(ctk.CTk):
             self.ax_ram.xaxis.set_major_locator(MaxNLocator(nbins=8))
             self.ax_ram.tick_params(axis="x", labelsize=8)
 
-            self.fig.tight_layout(pad=2.0)
             self.canvas.draw_idle()
             
         self.after(1000, self._actualizare_date)
